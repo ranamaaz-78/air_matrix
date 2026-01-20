@@ -1,0 +1,15 @@
+// ============================================
+// Main SCSS File - Sab kuch yahan se import hoga
+// Output: ek hi CSS file (main.css)
+// ============================================
+
+// 1. Pehle Variables import karein (sab jagah accessible)
+// Note: Partial files (underscore se start) ko import karte waqt underscore nahi lagate
+@import 'variables';
+
+// 2. Phir Utility (Bootstrap + Icons + Fonts)
+@import 'utility';
+@import 'component';
+
+@import 'viewer';
+@import 'uploader';

@@ -1,0 +1,20 @@
+{
+  "name": "air_matrix",
+  "version": "1.0.0",
+  "description": "air_matrix design",
+  "main": "index.js",
+  "scripts": {
+    "sass:build": "sass assets/scss:assets/css --style=compressed",
+    "sass:watch": "sass --watch assets/scss:assets/css --style=expanded"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.69.5"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.2",
+    "bootstrap-icons": "^1.13.1"
+  }
+}

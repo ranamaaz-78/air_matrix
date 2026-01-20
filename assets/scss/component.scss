@@ -1,0 +1,340 @@
+.panel-toggle {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: $secondary-color;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.15s;
+
+    &:hover {
+        background-color: $btn-hover-bg;
+    }
+}
+
+// custom toggle 
+.toggle-switch {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: $toggle-off;
+    transition: 0.2s;
+    border-radius: 20px;
+}
+
+.toggle-switch input:checked+.toggle-slider {
+    background-color: $toggle-active;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.2s;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch input:checked+.toggle-slider:before {
+    transform: translateX(16px);
+}
+
+.btn-icon-sm {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: none;
+    color: $secondary-color;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.15s;
+
+    &:hover {
+        background: $btn-hover-bg;
+        color: $primary-color;
+    }
+
+    &.danger {
+
+        &:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: $danger-bg;
+        }
+    }
+}
+
+
+.dropdown-container {
+    position: relative;
+
+
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 100;
+        min-width: 150px;
+        padding: 4px 0;
+        margin-top: 4px;
+        display: block;
+
+        &.hidden {
+            display: none !important;
+        }
+
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 8px 12px;
+            border: none;
+            background: none;
+            color: $primary-color;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: left;
+
+            &:hover {
+                background-color: $btn-hover-bg;
+            }
+        }
+    }
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-sm {
+    padding: 8px 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-secondary {
+    background: $tertiary-bg;
+    color: $primary-color;
+}
+
+.btn-danger {
+    background: $danger-bg;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-primary {
+    background: $accent-color;
+    color: #fff;
+}
+
+.modal-content {
+    background: $secondary-bg;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px $shadow-strong;
+    overflow: hidden;
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid $border-color;
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: $primary-color;
+            margin: 0;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: none;
+            font-size: 24px;
+            color: $secondary-color;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    .modal-tabs {
+        display: flex;
+        border-bottom: 1px solid $border-color;
+        padding: 0 20px;
+        background: $tertiary-bg;
+
+        .nav-link {
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            color: $secondary-color;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.15s;
+            border-bottom: 2px solid transparent;
+            border-radius: 0 !important;
+
+            &.active {
+                color: $accent-color !important;
+                border-bottom: 2px solid $accent-color !important;
+            }
+        }
+    }
+
+
+    .modal-body {
+        padding: 16px 24px !important;
+    }
+
+    .modal-footer {
+        display: flex;
+        gap: 10px;
+        padding: 16px 20px;
+        border-top: 1px solid $border-color;
+        justify-content: flex-end;
+    }
+}
+
+.form-group{
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: $secondary-color;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: $secondary-bg;
+    color: $primary-color;
+    transition: border-color 0.15s;
+
+    &:focus {
+        outline: none;
+        border-color: $accent-color;
+    }
+}
+
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: $secondary-bg;
+    color: $primary-color;
+    cursor: pointer;
+}
+
+
+.form-hint {
+    font-size: 11px;
+    color: $muted-color;
+    margin-top: 4px;
+}
+
+.info-p {
+    font-size: 15px;
+    color: $secondary-color;
+    margin: 0;
+}
+
+.form-info {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    background: $tertiary-bg;
+    border-radius: 6px;
+    font-size: 13px;
+    color: $secondary-color;
+}
+
+.quick-save-info .form-info {
+    margin-bottom: 12px;
+    padding: 10px;
+    background: $tertiary-bg;
+    border-radius: 6px;
+}
+
+.btn-sm-compact {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+
+    &.primary {
+        background: $accent-color;
+        color: white;
+    }
+}

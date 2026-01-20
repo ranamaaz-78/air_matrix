@@ -1,0 +1,97 @@
+// ============================================
+// Theme Variables - Light & Dark
+// Simplest CSS Variables Method
+// ============================================
+
+// Light Theme
+:root {
+    // Background Colors
+    --bg-primary: #f0f2f5;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f5f5f5;
+    
+    // Text Colors
+    --text-primary: #1c1e21;
+    --text-secondary: #606770;
+    --text-muted: #8a8d91;
+    
+    // Border & Shadows
+    --border-color: #dddfe2;
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --shadow-strong: rgba(0, 0, 0, 0.15);
+    
+    // Accent Colors
+    --accent-color: #1877f2;
+    --accent-bg: rgba(24, 119, 242, 0.1);
+    
+    // Button
+    --btn-hover-bg: #e4e6eb;
+    
+    // Toggle
+    --toggle-off: #bec3c9;
+    --toggle-active: #4caf50;
+    
+    // Danger
+    --danger-bg: #dc3545;
+}
+
+// Dark Theme
+[data-theme="dark"] {
+    // Background Colors
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #2c2c2c;
+    --bg-tertiary: #3a3a3a;
+    
+    // Text Colors
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --text-muted: #888888;
+    
+    // Border & Shadows
+    --border-color: #444444;
+    --shadow-light: rgba(0, 0, 0, 0.2);
+    --shadow-medium: rgba(0, 0, 0, 0.3);
+    --shadow-strong: rgba(0, 0, 0, 0.4);
+    
+    // Accent Colors
+    --accent-color: #64b5f6;
+    --accent-bg: #1e3a5f;
+    
+    // Button
+    --btn-hover-bg: #3a3a3a;
+    
+    // Toggle
+    --toggle-off: #555555;
+    --toggle-active: #4caf50;
+    
+    // Danger
+    --danger-bg: #d32f2f;
+}
+
+// ============================================
+// SCSS Variables (mapped to CSS variables)
+// ============================================
+
+$primary-bg: var(--bg-primary);
+$secondary-bg: var(--bg-secondary);
+$tertiary-bg: var(--bg-tertiary);
+
+$primary-color: var(--text-primary);
+$secondary-color: var(--text-secondary);
+$muted-color: var(--text-muted);
+
+$border-color: var(--border-color);
+$shadow-light: var(--shadow-light);
+$shadow-medium: var(--shadow-medium);
+$shadow-strong: var(--shadow-strong);
+
+$accent-color: var(--accent-color);
+$accent-bg: var(--accent-bg);
+
+$btn-hover-bg: var(--btn-hover-bg);
+
+$toggle-off: var(--toggle-off);
+$toggle-active: var(--toggle-active);
+
+$danger-bg: var(--danger-bg);

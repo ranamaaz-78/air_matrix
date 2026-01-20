@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <base href="../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Matrix</title>
+    <!-- main css file  -->
+    <link rel="stylesheet" href="assets/css/main.css">
+
+</head>
+
+<body>
+
+    <!-- top bar starts here -->
+    <div class="air-viewer-top-bar">
+        <div class="first">
+            <div class="back-btn" onclick="window.history.back()" title="Go Back">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path fill="none" stroke="currentColor" stroke-width="2" d="M19 12H5M12 19l-7-7 7-7"></path>
+                </svg>
+            </div>
+            <div class="">
+                <img class="navbar-logo" src="assets/media/images/air_metrics_logo_white_blue.png"
+                    alt="Air Matrix Logo">
+            </div>
+            <span class="navbar-project-name">Montevina Project</span>
+        </div>
+        <div class="last">
+            <button id="theme-toggle" class="theme-toggle" title="Toggle dark/light mode">
+                <svg id="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" class="hidden">
+                    <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <path fill="none" stroke="currentColor" stroke-width="2"
+                        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                    </path>
+                </svg>
+                <svg id="theme-icon-moon" class="" viewBox="0 0 24 24" width="18" height="18">
+                    <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                </svg>
+            </button>
+            <div class="profile-dropdown air-dropdown">
+                <button id="profile-toggle" class="profile-btn air-dropdown-toggle" title="Profile">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                        <path fill="none" stroke="currentColor" stroke-width="2" d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                </button>
+                <div id="profile-menu" class="profile-menu air-dropdown-menu hidden">
+                    <a href="#" class="profile-menu-item" data-action="home">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                            <path fill="none" stroke="currentColor" stroke-width="2"
+                                d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10">
+                            </path>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="profile-menu-item" data-action="signout">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                            <path fill="none" stroke="currentColor" stroke-width="2"
+                                d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"></path>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- top bar starts here -->
+
+    <!-- left panel starts  here -->
+    <div class="viewer-left-panel">
+        <div class="panel-header">
+            <span class="panel-title">Layers</span>
+            <button id="left-panel-toggle" class="panel-toggle" title="Collapse panel">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="panel-content">
+            <div class="date-picker-row">
+                <button id="prev-date" class="date-nav-btn" title="Previous date">
+                    <svg viewBox="0 0 24 24" width="14" height="14">
+                        <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+                    </svg>
+                </button>
+                <button id="date-dropdown" class="date-dropdown">
+                    <span id="date-display">01-Aug-2025</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12">
+                        <path fill="currentColor" d="M7 10l5 5 5-5z"></path>
+                    </svg>
+                </button>
+                <button id="next-date" class="date-nav-btn" title="Next date">
+                    <svg viewBox="0 0 24 24" width="14" height="14">
+                        <path fill="currentColor" d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="panel-section" data-section="raster">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18">
+                            <path fill="none" stroke="currentColor" stroke-width="2"
+                                d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"></path>
+                            <path fill="none" stroke="currentColor" stroke-width="1.5" d="M9 3v15M15 6v15"></path>
+                        </svg>
+                    </div>
+                    <span class="section-title-text">Raster Layers</span>
+                    <label class="toggle-switch master-toggle" onclick="event.stopPropagation()">
+                        <input type="checkbox" class="section-toggle" checked="">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <svg class="section-chevron" viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
+                    </svg>
+                </div>
+                <div class="section-body">
+                    <div class="layer-group">
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle raster-radio" checked="">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <svg class="layer-icon" viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="none" stroke="currentColor" stroke-width="1.5"
+                                    d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5">
+                                </circle>
+                            </svg>
+                            <span class="layer-name">Visual Map</span>
+                        </div>
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle raster-radio">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <svg class="layer-icon" viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="currentColor"
+                                    d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"></path>
+                            </svg>
+                            <span class="layer-name">DEM</span>
+                        </div>
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle raster-radio">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <svg class="layer-icon" viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="none" stroke="currentColor" stroke-width="1.5"
+                                    d="M12 2C8 2 6 6 6 10c0 4 2 6 6 10 4-4 6-6 6-10 0-4-2-8-6-8z"></path>
+                                <path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 6v8M9 10h6"></path>
+                            </svg>
+                            <span class="layer-name">NDVI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-section" data-section="analysis">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18">
+                            <path fill="none" stroke="currentColor" stroke-width="2" d="M3 3v18h18"></path>
+                            <path fill="none" stroke="currentColor" stroke-width="2" d="M7 14l4-4 4 4 5-6"></path>
+                        </svg>
+                    </div>
+                    <span class="section-title-text">Analysis Files</span>
+                    <label class="toggle-switch master-toggle" onclick="event.stopPropagation()">
+                        <input type="checkbox" class="section-toggle" checked="">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <svg class="section-chevron" viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
+                    </svg>
+                </div>
+                <div class="section-body">
+                    <div class="layer-group">
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle" data-layer="low-vegetation" checked="">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="layer-color-indicator analysis-fill" style="--layer-color: #facc15;"></span>
+                            <span class="layer-name">Low Vegetation</span>
+                        </div>
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle" data-layer="medium-vegetation"
+                                    checked="">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="layer-color-indicator analysis-fill" style="--layer-color: #a855f7;"></span>
+                            <span class="layer-name">Medium Vegetation</span>
+                        </div>
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle" data-layer="high-vegetation"
+                                    checked="">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="layer-color-indicator analysis-fill" style="--layer-color: #22c55e;"></span>
+                            <span class="layer-name">High Vegetation</span>
+                        </div>
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle" data-layer="ladder-fuels" checked="">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="layer-color-indicator analysis-fill" style="--layer-color: #ef4444;"></span>
+                            <span class="layer-name">Ladder Fuels</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-section" data-section="geodatabase">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18">
+                            <ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2">
+                            </ellipse>
+                            <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" fill="none" stroke="currentColor"
+                                stroke-width="2"></path>
+                            <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" fill="none" stroke="currentColor"
+                                stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <span class="section-title-text">Geodatabase</span>
+                    <label class="toggle-switch master-toggle" onclick="event.stopPropagation()">
+                        <input type="checkbox" class="section-toggle" checked="">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <svg class="section-chevron" viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
+                    </svg>
+                </div>
+                <div class="section-body">
+                    <div class="layer-group">
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle" data-layer="project-boundaries"
+                                    checked="">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="layer-color-indicator geodatabase-line dashed"
+                                style="--layer-color: #FF6B6B;"></span>
+                            <span class="layer-name">Project Boundaries</span>
+                        </div>
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle" data-layer="utilities" checked="">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="layer-color-indicator geodatabase-line dotted"
+                                style="--layer-color: #FFD93D;"></span>
+                            <span class="layer-name">Utilities</span>
+                        </div>
+                        <div class="layer-item">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="visibility-toggle" data-layer="access-roads" checked="">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="layer-color-indicator geodatabase-line solid"
+                                style="--layer-color: #6BCB77;"></span>
+                            <span class="layer-name">Access Roads</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- left panel ends here -->
+
+    <!-- collapsed-sidebar left starts here -->
+    <div class="collapsed-sidebar left">
+        <button class="expand-panel-btn" data-panel="left" title="Expand panel">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+                <path fill="currentColor" d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"></path>
+            </svg>
+        </button>
+        <div class="sidebar-icons">
+            <div class="sidebar-icon" data-section="raster" title="Raster Layers">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="none" stroke="currentColor" stroke-width="2" d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z">
+                    </path>
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M9 3v15M15 6v15"></path>
+                </svg>
+            </div>
+            <div class="sidebar-icon" data-section="analysis" title="Analysis Files">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="none" stroke="currentColor" stroke-width="2" d="M3 3v18h18"></path>
+                    <path fill="none" stroke="currentColor" stroke-width="2" d="M7 14l4-4 4 4 5-6"></path>
+                </svg>
+            </div>
+            <div class="sidebar-icon" data-section="geodatabase" title="Geodatabase">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"></ellipse>
+                    <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" fill="none" stroke="currentColor" stroke-width="2">
+                    </path>
+                    <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" fill="none" stroke="currentColor"
+                        stroke-width="2"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <!-- collapsed-sidebar left starts here -->
+
+    <!-- right panel start here  -->
+    <div class="right-panel">
+        <div class="panel-header">
+            <button id="right-panel-toggle" class="panel-toggle" title="Collapse panel">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path fill="currentColor" d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"></path>
+                </svg>
+            </button>
+            <span class="panel-title">Survey</span>
+            <button id="btn-file-manager" class="btn-upload admin-only" data-bs-toggle="modal"
+                data-bs-target="#staticBackdrop" title="File Manager">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="none" stroke="currentColor" stroke-width="2"
+                        d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"></path>
+                </svg>
+                <span>Upload</span>
+            </button>
+        </div>
+        <div class="panel-content">
+            <div class="crs-display">
+                <span class="crs-label">Coordinate System:</span>
+                <span class="crs-value">WGS 84 (EPSG:4326)</span>
+            </div>
+            <div class="survey-tools">
+                <button class="survey-tool-btn" title="Add Marker">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="none" stroke="currentColor" stroke-width="1.5"
+                            d="M12 21s-7-5.75-7-11a7 7 0 1114 0c0 5.25-7 11-7 11z"></path>
+                        <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                    </svg>
+                    <span>Marker</span>
+                </button>
+                <button class="survey-tool-btn" title="Measure Distance">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="none" stroke="currentColor" stroke-width="1.5"
+                            d="M4 20L20 4M4 20l3-1M4 20l1-3M20 4l-3 1M20 4l-1 3"></path>
+                    </svg>
+                    <span>Distance</span>
+                </button>
+                <button class="survey-tool-btn" title="Measure Area">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <polygon points="12,3 21,10 18,20 6,20 3,10" fill="none" stroke="currentColor"
+                            stroke-width="1.5"></polygon>
+                    </svg>
+                    <span>Area</span>
+                </button>
+            </div>
+            <div class="survey-search-row">
+                <input type="text" id="annotation-search" class="survey-search-input"
+                    placeholder="Search annotations...">
+            </div>
+            <div class="survey-search-row">
+                <select id="annotation-type-filter" class="survey-filter-select">
+                    <option value="">All Types</option>
+                    <option value="marker">Markers</option>
+                    <option value="distance">Distance</option>
+                    <option value="area">Area</option>
+                </select>
+            </div>
+            <div class="survey-list-header">
+                <span class="survey-list-title">Surveys</span>
+                <div class="survey-header-actions">
+                    <div class="dropdown-container air-dropdown">
+                        <button id="btn-file-menu" class="btn-icon-sm air-dropdown-toggle" title="Import/Export">
+                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                <path fill="currentColor"
+                                    d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z">
+                                </path>
+                                <path fill="currentColor" d="M8 12h8v2H8zm0 4h5v2H8z"></path>
+                            </svg>
+                        </button>
+                        <div id="file-menu-dropdown" class="dropdown-menu air-dropdown-menu hidden">
+                            <button class="dropdown-item" id="btn-import">
+                                <svg viewBox="0 0 24 24" width="14" height="14">
+                                    <path fill="currentColor"
+                                        d="M5 4h14v2H5V4zm0 14h14v2H5v-2zm7-12l-7 7h4v4h6v-4h4l-7-7z"></path>
+                                </svg>
+                                Import File
+                            </button>
+                            <button class="dropdown-item" id="btn-export-geojson">
+                                <svg viewBox="0 0 24 24" width="14" height="14">
+                                    <path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"></path>
+                                </svg>
+                                Export GeoJSON
+                            </button>
+                            <button class="dropdown-item" id="btn-export-kml">
+                                <svg viewBox="0 0 24 24" width="14" height="14">
+                                    <path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"></path>
+                                </svg>
+                                Export KML
+                            </button>
+                        </div>
+                    </div>
+                    <button id="btn-new-survey" class="btn-icon-sm" title="New Survey" data-bs-toggle="modal"
+                        data-bs-target="#new-survay">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                            <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <input type="file" id="import-file-input" accept=".geojson,.json,.kml" style="display: none;">
+            </div>
+            <div id="survey-layer-list" class="survey-layer-list">
+                <div class="survey-layer-item">
+                    <div class="survey-layer-header  active">
+                        <div class="survey-layer-expand">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <path fill="currentColor    " d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"></path>
+                            </svg>
+                        </div>
+                        <div class="survey-color-dot" style="background-color: #e53935"></div>
+                        <label class="toggle-switch survey-layer-visibility" onclick="event.stopPropagation()">
+                            <input type="checkbox" class="survey-visibility-toggle" checked="">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <div class="survey-layer-info">
+                            <div class="survey-layer-name">Heelo</div>
+                            <div class="survey-layer-count">0 annotations</div>
+                        </div>
+                        <div class="survey-layer-actions">
+                            <button class="survey-item-btn survey-rename-btn" data-bs-toggle="modal"
+                                data-bs-target="#Survay" title="Rename Survey" onclick="event.stopPropagation()">
+                                <svg viewBox="0 0 24 24" width="14" height="14">
+                                    <path fill="currentColor"
+                                        d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z">
+                                    </path>
+                                </svg>
+                            </button>
+                            <button class="survey-item-btn survey-delete-btn" title="Delete Survey"
+                                onclick="event.stopPropagation()">
+                                <svg viewBox="0 0 24 24" width="14" height="14">
+                                    <path fill="currentColor"
+                                        d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="survey-layer-body ">
+                        <div class="survey-empty">No annotations yet</div>
+                    </div>
+                </div>
+            </div>
+            <div id="unassigned-section" class="unassigned-section">
+                <div class="survey-list-header unassigned-header">
+                    <span class="survey-list-title">Unassigned</span>
+                </div>
+                <div id="unassigned-list" class="layer-group survey-list">
+                    <div class="survey-item" data-id="mkb03zc6j4cnxttce">
+                        <div class="survey-item-icon" style="color: #4caf50"><svg viewBox="0 0 24 24" width="16"
+                                height="16">
+                                <path fill="currentColor" d="M4 20L20 4M4 20l3-1M4 20l1-3M20 4l-3 1M20 4l-1 3"></path>
+                            </svg></div>
+                        <div class="survey-item-content">
+                            <div class="survey-item-name">Distance 1</div>
+                            <div class="survey-item-value">8535471 ft</div>
+                        </div>
+                        <div class="survey-item-actions">
+
+                            <button class="survey-item-btn assign" title="Add to Survey" data-bs-toggle="modal"
+                                data-bs-target="#add-survay">
+                                <svg viewBox="0 0 24 24" width="14" height="14">
+                                    <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                                </svg>
+                            </button>
+
+
+                            <button class="survey-item-btn edit-geometry" title="Edit Shape">
+                                <svg viewBox="0 0 24 24" width="14" height="14">
+                                    <path fill="currentColor"
+                                        d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z">
+                                    </path>
+                                    <circle cx="6" cy="6" r="2" fill="currentColor"></circle>
+                                    <circle cx="18" cy="18" r="2" fill="currentColor"></circle>
+                                </svg>
+                            </button>
+
+                            <button class="survey-item-btn edit" title="Edit Details" data-bs-toggle="modal"
+                                data-bs-target="#save-annotation">
+                                <svg viewBox="0 0 24 24" width="14" height="14">
+                                    <path fill="currentColor"
+                                        d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 7V3.5L18.5 9H13z">
+                                    </path>
+                                </svg>
+                            </button>
+                            <button class="survey-item-btn delete" title="Delete">
+                                <svg viewBox="0 0 24 24" width="14" height="14">
+                                    <path fill="currentColor"
+                                        d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- right panel ends here  -->
+
+    <!-- collapsed-sidebar right starts here -->
+    <div class="collapsed-sidebar right">
+        <button class="expand-panel-btn" data-panel="right" title="Expand panel">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+                <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+            </svg>
+        </button>
+        <div class="sidebar-icons">
+            <div class="sidebar-icon" data-panel="right" title="Survey">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="none" stroke="currentColor" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"></path>
+                    <rect x="9" y="3" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="2">
+                    </rect>
+                    <path fill="none" stroke="currentColor" stroke-width="2" d="M9 12l2 2 4-4"></path>
+                </svg>
+            </div>
+            <div class="sidebar-icon" id="collapsed-share-btn" title="Share">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <circle cx="18" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <circle cx="18" cy="19" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <path fill="none" stroke="currentColor" stroke-width="2"
+                        d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <!-- collapsed-sidebar right ends here -->
+
+    <!-- toolbar starts here  -->
+    <div class="toolbar-container">
+        <div class="toolbar zoom-toolbar">
+            <button id="btn-zoom-out" class="tool-btn" title="Zoom Out">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M21 21l-4.35-4.35M8 11h6"></path>
+                </svg>
+            </button>
+            <button id="btn-zoom-in" class="tool-btn" title="Zoom In">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M21 21l-4.35-4.35M11 8v6M8 11h6">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="toolbar annotation-toolbar">
+            <button id="btn-select" class="tool-btn active" data-tooltip="Select
+Click to select and move annotations">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M4 4l7 17 2.5-6.5L20 12 4 4z"></path>
+                </svg>
+            </button>
+            <button id="btn-point" class="tool-btn" data-tooltip="Add Marker
+Click on map to place a marker">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path fill="none" stroke="currentColor" stroke-width="1.5"
+                        d="M12 21s-7-5.75-7-11a7 7 0 1114 0c0 5.25-7 11-7 11z"></path>
+                    <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                </svg>
+            </button>
+            <button id="btn-distance" class="tool-btn " data-tooltip="Measure Distance
+Click points, double-click to finish">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path fill="none" stroke="currentColor" stroke-width="1.5"
+                        d="M4 20L20 4M4 20l3-1M4 20l1-3M20 4l-3 1M20 4l-1 3"></path>
+                </svg>
+            </button>
+            <button id="btn-area" class="tool-btn" data-tooltip="Measure Area
+Click to draw polygon, double-click to close">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <polygon points="12,3 21,10 18,20 6,20 3,10" fill="none" stroke="currentColor" stroke-width="1.5">
+                    </polygon>
+                </svg>
+            </button>
+            <div class="toolbar-divider"></div>
+            <button id="btn-undo" class="tool-btn" data-tooltip="Undo
+Ctrl+Z" disabled="">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path fill="none" stroke="currentColor" stroke-width="1.5"
+                        d="M3 10h10a5 5 0 015 5v2M3 10l5-5M3 10l5 5"></path>
+                </svg>
+            </button>
+            <button id="btn-redo" class="tool-btn" data-tooltip="Redo
+Ctrl+Y" disabled="">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path fill="none" stroke="currentColor" stroke-width="1.5"
+                        d="M21 10H11a5 5 0 00-5 5v2M21 10l-5-5M21 10l-5 5"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="toolbar legend-toolbar">
+            <button id="btn-legend" class="tool-btn" title="Legend">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <rect x="3" y="5" width="4" height="3" fill="currentColor"></rect>
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M10 6.5h11"></path>
+                    <rect x="3" y="10.5" width="4" height="3" fill="currentColor"></rect>
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M10 12h11"></path>
+                    <rect x="3" y="16" width="4" height="3" fill="currentColor"></rect>
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M10 17.5h11"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="zoom-display">
+            <svg viewBox="0 0 24 24" width="14" height="14">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                <path fill="none" stroke="currentColor" stroke-width="1.5" d="M21 21l-4.35-4.35M8 11h6"></path>
+            </svg>
+            <span id="zoom-level" class="zoom-level" title="Current Zoom Level">5.2</span>
+        </div>
+        <div class="basemap-selector air-dropdown">
+            <button id="style-toggle" class="basemap-toggle air-dropdown-toggle" title="Change Map Style">
+                <img id="basemap-preview-img" class="basemap-preview-img"
+                    src="https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/-119.4,36.8,8/56x56?access_token=pk.eyJ1IjoiamJvb2d5IiwiYSI6ImNtZ245OWptYTAwZWIycHBuczltZ2YxMTAifQ.J0-ouPTrnkbYoos6zx-WOQ"
+                    alt="Current style">
+                <span class="basemap-label" id="basemap-label">Satellite</span>
+                <svg class="basemap-chevron" viewBox="0 0 24 24" width="14" height="14">
+                    <path fill="currentColor" d="M7 10l5 5 5-5z"></path>
+                </svg>
+            </button>
+            <div id="style-dropdown" class="style-dropdown air-dropdown-menu hidden">
+                <div class="style-dropdown-header">Map Style</div>
+                <button class="style-option" data-style="outdoors">
+                    <img class="style-option-thumb" id="thumb-outdoors"
+                        src="https://api.mapbox.com/styles/v1/mapbox/outdoors-v12/static/-119.4,36.8,8/80x80?access_token=pk.eyJ1IjoiamJvb2d5IiwiYSI6ImNtZ245OWptYTAwZWIycHBuczltZ2YxMTAifQ.J0-ouPTrnkbYoos6zx-WOQ"
+                        alt="Terrain">
+                    <span>Terrain</span>
+                    <svg class="check-icon" viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"></path>
+                    </svg>
+                </button>
+                <button class="style-option active" data-style="satellite">
+                    <img class="style-option-thumb" id="thumb-satellite"
+                        src="https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/-119.4,36.8,8/80x80?access_token=pk.eyJ1IjoiamJvb2d5IiwiYSI6ImNtZ245OWptYTAwZWIycHBuczltZ2YxMTAifQ.J0-ouPTrnkbYoos6zx-WOQ"
+                        alt="Satellite">
+                    <span>Satellite</span>
+                    <svg class="check-icon" viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"></path>
+                    </svg>
+                </button>
+                <button class="style-option" data-style="streets">
+                    <img class="style-option-thumb" id="thumb-streets"
+                        src="https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/-119.4,36.8,8/80x80?access_token=pk.eyJ1IjoiamJvb2d5IiwiYSI6ImNtZ245OWptYTAwZWIycHBuczltZ2YxMTAifQ.J0-ouPTrnkbYoos6zx-WOQ"
+                        alt="Streets">
+                    <span>Streets</span>
+                    <svg class="check-icon" viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"></path>
+                    </svg>
+                </button>
+                <button class="style-option" data-style="dark">
+                    <img class="style-option-thumb" id="thumb-dark"
+                        src="https://api.mapbox.com/styles/v1/mapbox/navigation-night-v1/static/-119.4,36.8,8/80x80?access_token=pk.eyJ1IjoiamJvb2d5IiwiYSI6ImNtZ245OWptYTAwZWIycHBuczltZ2YxMTAifQ.J0-ouPTrnkbYoos6zx-WOQ"
+                        alt="Dark">
+                    <span>Dark</span>
+                    <svg class="check-icon" viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- toolbar ends here  -->
+
+    <!-- edit-geometry-controls start here  -->
+    <div id="edit-geometry-controls" class="edit-geometry-controls">
+        <span>Drag vertices to reshape. </span>
+        <button class="btn-save-edit" id="btn-save-geometry">Save Changes</button>
+        <button class="btn-cancel-edit" id="btn-cancel-geometry">Cancel</button>
+    </div>
+    <!-- edit-geometry-controls ends here  -->
+
+    <!-- legend box start here  -->
+    <div id="legend-popup" class="legend-popup hidden">
+        <div class="legend-header">
+            <span class="legend-title">Legend</span>
+            <button id="btn-close-legend" class="legend-close">×</button>
+        </div>
+        <div class="legend-content">
+            <div class="legend-section">
+                <div class="legend-section-title">Analysis Files</div>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #facc15;"></span>
+                        <span class="legend-label">Low Vegetation</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #a855f7;"></span>
+                        <span class="legend-label">Medium Vegetation</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #22c55e;"></span>
+                        <span class="legend-label">High Vegetation</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #ef4444;"></span>
+                        <span class="legend-label">Ladder Fuels</span>
+                    </div>
+                </div>
+            </div>
+            <div class="legend-section">
+                <div class="legend-section-title">Geodatabase</div>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-color legend-line" style="border-color: #FF6B6B;"></span>
+                        <span class="legend-label">Project Boundaries</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color legend-line" style="border-color: #FFD93D;"></span>
+                        <span class="legend-label">Utilities</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color legend-line" style="border-color: #6BCB77;"></span>
+                        <span class="legend-label">Access Roads</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- legend box ends here  -->
+
+    <!--Upload  Modal -->
+    <div class="modal fade upload-modal" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>File Manager</h3>
+                    <button id="file-manager-close" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <ul class="nav nav-pills modal-tabs" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="pills-mission-data-tab" data-bs-toggle="pill"
+                            data-bs-target="#pills-mission-data" type="button" role="tab"
+                            aria-controls="pills-mission-data" aria-selected="true">Mission Data</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link " id="pills-geodatabase-tab" data-bs-toggle="pill"
+                            data-bs-target="#pills-geodatabase" type="button" role="tab"
+                            aria-controls="pills-geodatabase" aria-selected="false">Deodatabase</button>
+                    </li>
+                </ul>
+                <div class="modal-body">
+
+                    <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade  show active" id="pills-mission-data" role="tabpanel"
+                            aria-labelledby="pills-mission-data-tab" tabindex="0">
+                            <div class="mission-toolbar">
+                                <button id="btn-add-mission" class="btn-secondary btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#add-new-misson">
+                                    <svg viewBox="0 0 24 24" width="16" height="16">
+                                        <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                                    </svg>
+                                    <span>Add Mission</span>
+                                </button>
+                            </div>
+                            <div class="accordion accordion-flush mission-data-accordion" id="accordionFlushExample">
+                                <div class="accordion-item year-accordion">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button year-header collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#flush-collapseOne"
+                                            aria-expanded="false" aria-controls="flush-collapseOne">
+                                            <span class="year-label">2025</span>
+                                            <span class="mission-count">2 missions</span>
+                                        </button>
+                                    </h2>
+                                    <div id="flush-collapseOne" class="accordion-collapse  collapse"
+                                        data-bs-parent="#accordionFlushExample">
+                                        <div class="accordion-body year-body">
+                                            <div class="mission-card expanded" data-mission-id="mission-2025-spring">
+                                                <div class="mission-card-header"
+                                                    onclick="toggleMissionCard('mission-2025-spring')">
+                                                    <svg class="mission-chevron" viewBox="0 0 24 24" width="14"
+                                                        height="14">
+                                                        <path fill="currentColor"
+                                                            d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
+                                                    </svg>
+                                                    <span class="mission-period-badge spring">spring</span>
+                                                    <span class="mission-date">Flight: Mar 15, 2025</span>
+                                                    <div class="mission-file-counts">
+                                                        <span class="count-pill raster" title="Rasters uploaded">3
+                                                            Rasters</span>
+                                                        <span class="count-pill analysis"
+                                                            title="Analysis files uploaded">3 Analysis</span>
+                                                    </div>
+                                                    <button class="btn-sm-compact primary"  data-bs-toggle="modal"
+                                            data-bs-target="#bulk-upload-modal"
+                                                        onclick="event.stopPropagation(); openBulkUploadModal('mission-2025-spring')"
+                                                        title="Bulk Upload Files">
+                                                        <svg viewBox="0 0 24 24" width="12" height="12">
+                                                            <path fill="currentColor"
+                                                                d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"></path>
+                                                        </svg>
+                                                        Bulk
+                                                    </button>
+                                                    <button class="btn-icon-sm danger"
+                                                        onclick="event.stopPropagation(); confirmDeleteMission('mission-2025-spring')"
+                                                        title="Delete Mission">
+                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                            <path fill="currentColor"
+                                                                d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                            </path>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                                <div class="mission-card-body">
+                                                    <div class="dataset-section">
+                                                        <div class="dataset-section-header">
+                                                            <span class="dataset-section-title">Rasters (.tiff)</span>
+                                                            <button class="btn-text-sm"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#select-raster-type-modal">
+                                                                <svg viewBox="0 0 24 24" width="12" height="12">
+                                                                    <path fill="currentColor"
+                                                                        d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                                                                </svg>
+                                                                Add
+                                                            </button>
+                                                        </div>
+                                                        <div class="dataset-list">
+
+                                                            <div class="dataset-item">
+                                                                <div class="dataset-info">
+                                                                    <div class="dataset-icon">
+                                                                        <svg viewBox="0 0 24 24" width="18" height="18">
+                                                                            <path fill="currentColor"
+                                                                                d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </div>
+                                                                    <div class="dataset-details">
+                                                                        <div class="dataset-name">RGB Imagery</div>
+                                                                        <div class="dataset-filename"
+                                                                            title="montevina_rgb_mar2025.tiff">
+                                                                            montevina_rgb_mar2025.tiff</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="dataset-actions">
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="downloadFile('rgb-002')"
+                                                                        title="Download">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm" data-bs-toggle="modal"
+                                                                        data-bs-target="#rgb-files"
+                                                                        onclick="openUploadModal('mission-2025-spring', 'rgb', '.tiff', true)"
+                                                                        title="Replace">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11v4h4v10zM12 12c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm danger"
+                                                                        onclick="confirmDeleteFile('mission-2025-spring', 'rgb')"
+                                                                        title="Delete">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+
+                                                            <div class="dataset-item">
+                                                                <div class="dataset-info">
+                                                                    <div class="dataset-icon">
+                                                                        <svg viewBox="0 0 24 24" width="18" height="18">
+                                                                            <path fill="currentColor"
+                                                                                d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </div>
+                                                                    <div class="dataset-details">
+                                                                        <div class="dataset-name">DEM (Elevation)</div>
+                                                                        <div class="dataset-filename"
+                                                                            title="montevina_dem_mar2025.tiff">
+                                                                            montevina_dem_mar2025.tiff</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="dataset-actions">
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="downloadFile('dem-002')"
+                                                                        title="Download">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="openUploadModal('mission-2025-spring', 'dem', '.tiff', true)"
+                                                                        title="Replace">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11v4h4v10zM12 12c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm danger"
+                                                                        onclick="confirmDeleteFile('mission-2025-spring', 'dem')"
+                                                                        title="Delete">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+
+                                                            <div class="dataset-item">
+                                                                <div class="dataset-info">
+                                                                    <div class="dataset-icon">
+                                                                        <svg viewBox="0 0 24 24" width="18" height="18">
+                                                                            <path fill="none" stroke="currentColor"
+                                                                                stroke-width="1.5"
+                                                                                d="M12 2C8 2 6 6 6 10c0 4 2 6 6 10 4-4 6-6 6-10 0-4-2-8-6-8z">
+                                                                            </path>
+                                                                            <path fill="none" stroke="currentColor"
+                                                                                stroke-width="1.5" d="M12 6v8M9 10h6">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </div>
+                                                                    <div class="dataset-details">
+                                                                        <div class="dataset-name">NDVI (Index)</div>
+                                                                        <div class="dataset-filename"
+                                                                            title="montevina_ndvi_mar2025.tiff">
+                                                                            montevina_ndvi_mar2025.tiff</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="dataset-actions">
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="downloadFile('ndvi-002')"
+                                                                        title="Download">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="openUploadModal('mission-2025-spring', 'ndvi', '.tiff', true)"
+                                                                        title="Replace">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11v4h4v10zM12 12c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm danger"
+                                                                        onclick="confirmDeleteFile('mission-2025-spring', 'ndvi')"
+                                                                        title="Delete">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="dataset-section">
+                                                        <div class="dataset-section-header">
+                                                            <span class="dataset-section-title">Analysis Files
+                                                                (.geojson)</span>
+                                                            <button class="btn-text-sm"
+                                                                data-bs-toggle="modal" data-bs-target="#select-analysis">
+                                                                <svg viewBox="0 0 24 24" width="12" height="12">
+                                                                    <path fill="currentColor"
+                                                                        d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                                                                </svg>
+                                                                Add
+                                                            </button>
+                                                        </div>
+                                                        <div class="dataset-list">
+
+                                                            <div class="dataset-item analysis-item">
+                                                                <div class="dataset-info">
+                                                                    <div class="analysis-color-indicator"
+                                                                        style="background-color: #facc15;"></div>
+                                                                    <div class="dataset-details">
+                                                                        <div class="dataset-name">Low Vegetation</div>
+                                                                        <div class="dataset-filename"
+                                                                            title="low_vegetation_mar2025.geojson">
+                                                                            low_vegetation_mar2025.geojson</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="dataset-actions">
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="downloadFile('low-veg-002')"
+                                                                        title="Download">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="openUploadModal('mission-2025-spring', 'lowVegetation', '.geojson', true)"
+                                                                        title="Replace">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11v4h4v10zM12 12c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm danger"
+                                                                        onclick="confirmDeleteAnalysisFile('mission-2025-spring', 'lowVegetation')"
+                                                                        title="Delete">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+
+                                                            <div class="dataset-item analysis-item">
+                                                                <div class="dataset-info">
+                                                                    <div class="analysis-color-indicator"
+                                                                        style="background-color: #a855f7;"></div>
+                                                                    <div class="dataset-details">
+                                                                        <div class="dataset-name">Medium Vegetation
+                                                                        </div>
+                                                                        <div class="dataset-filename"
+                                                                            title="medium_vegetation_mar2025.geojson">
+                                                                            medium_vegetation_mar2025.geojson</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="dataset-actions">
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="downloadFile('med-veg-002')"
+                                                                        title="Download">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="openUploadModal('mission-2025-spring', 'mediumVegetation', '.geojson', true)"
+                                                                        title="Replace">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11v4h4v10zM12 12c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm danger"
+                                                                        onclick="confirmDeleteAnalysisFile('mission-2025-spring', 'mediumVegetation')"
+                                                                        title="Delete">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+
+
+                                                            <div class="dataset-item analysis-item">
+                                                                <div class="dataset-info">
+                                                                    <div class="analysis-color-indicator"
+                                                                        style="background-color: #ef4444;"></div>
+                                                                    <div class="dataset-details">
+                                                                        <div class="dataset-name">Ladder Fuels</div>
+                                                                        <div class="dataset-filename"
+                                                                            title="ladder_fuels_mar2025.geojson">
+                                                                            ladder_fuels_mar2025.geojson</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="dataset-actions">
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="downloadFile('ladder-002')"
+                                                                        title="Download">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm"
+                                                                        onclick="openUploadModal('mission-2025-spring', 'ladderFuels', '.geojson', true)"
+                                                                        title="Replace">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11v4h4v10zM12 12c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                    <button class="btn-icon-sm danger"
+                                                                        onclick="confirmDeleteAnalysisFile('mission-2025-spring', 'ladderFuels')"
+                                                                        title="Delete">
+                                                                        <svg viewBox="0 0 24 24" width="14" height="14">
+                                                                            <path fill="currentColor"
+                                                                                d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+                        <div class="tab-pane fade" id="pills-geodatabase" role="tabpanel"
+                            aria-labelledby="pills-geodatabase-tab" tabindex="0">
+                            <div class="geodatabase-info">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    </circle>
+                                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 16v-4M12 8h.01">
+                                    </path>
+                                </svg>
+                                <p>Geodatabase files are stable reference layers that are updated less frequently than
+                                    mission data. These include project boundaries, utilities, and access roads.</p>
+                            </div>
+                            <div id="geodatabase-files-container" class="geodatabase-files-container">
+                                <div class="geodatabase-file-row">
+                                    <div class="geodatabase-file-info">
+                                        <div class="geodatabase-icon">
+                                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                                <path fill="none" stroke="currentColor" stroke-width="2"
+                                                    d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="geodatabase-details">
+                                            <div class="geodatabase-name">Project Boundaries</div>
+                                            <div class="geodatabase-meta">project_boundaries.geojson - Updated Jan 15,
+                                                2024</div>
+                                        </div>
+                                    </div>
+                                    <div class="geodatabase-actions">
+                                        <button class="btn-icon-sm" onclick="downloadFile('geo-001')" title="Download">
+                                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                                <path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                        <button class="btn-icon-sm" data-bs-toggle="modal"
+                                            data-bs-target="#replace-boundries" title="Replace">
+                                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                                <path fill="currentColor"
+                                                    d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11v4h4v10zM12 12c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                        <button class="btn-icon-sm danger" data-bs-toggle="modal"
+                                            data-bs-target="#delete" title="Delete">
+                                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                                <path fill="currentColor"
+                                                    d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="geodatabase-file-row">
+                                    <div class="geodatabase-file-info">
+                                        <div class="geodatabase-icon">
+                                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                                <path fill="none" stroke="currentColor" stroke-width="2"
+                                                    d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="geodatabase-details">
+                                            <div class="geodatabase-name">Utilities</div>
+                                            <div class="geodatabase-meta">utility_lines.geojson - Updated Jan 15, 2024
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="geodatabase-actions">
+                                        <button class="btn-icon-sm" onclick="downloadFile('geo-002')" title="Download">
+                                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                                <path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                        <button class="btn-icon-sm"
+                                            onclick="openUploadModal('geodatabase', 'utilities', '.geojson', true)"
+                                            title="Replace">
+                                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                                <path fill="currentColor"
+                                                    d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11v4h4v10zM12 12c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                        <button class="btn-icon-sm danger" data-bs-toggle="modal"
+                                            data-bs-target="#delete" onclick="confirmDeleteGeoFile('utilities')"
+                                            title="Delete">
+                                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                                <path fill="currentColor"
+                                                    d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="geodatabase-file-row">
+                                    <div class="geodatabase-file-info">
+                                        <div class="geodatabase-icon">
+                                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                                <path fill="none" stroke="currentColor" stroke-width="2"
+                                                    d="M12 2v20M4 8l16 8M4 16l16-8"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="geodatabase-details">
+                                            <div class="geodatabase-name">Access Roads</div>
+                                            <div class="geodatabase-meta">access_roads.geojson - Updated Feb 20, 2024
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="geodatabase-actions">
+                                        <button class="btn-icon-sm" onclick="downloadFile('geo-003')" title="Download">
+                                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                                <path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                        <button class="btn-icon-sm"
+                                            onclick="openUploadModal('geodatabase', 'roads', '.geojson', true)"
+                                            title="Replace">
+                                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                                <path fill="currentColor"
+                                                    d="M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm2 16H5V5h11v4h4v10zM12 12c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                        <button class="btn-icon-sm danger" onclick="confirmDeleteGeoFile('roads')"
+                                            title="Delete">
+                                            <svg viewBox="0 0 24 24" width="16" height="16">
+                                                <path fill="currentColor"
+                                                    d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--Survay  Modal -->
+    <div class="modal fade upload-modal" id="Survay" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="SurvayLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>File Manager</h3>
+                    <button id="file-manager-close" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="rename-survey-name">Survey Name</label>
+                        <input type="text" id="rename-survey-name" placeholder="Enter survey name...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Rename</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--Add Mission  Modal -->
+    <div class="modal fade upload-modal" id="add-new-misson" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="add-new-missonLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Mission</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="rename-survey-name">Add New Mission</label>
+                        <input type="date" id="rename-survey-name" placeholder="">
+                        <span class="form-hint">The year and period (Spring: Jan-Jun / Fall: Jul-Dec) will be determined
+                            automatically from the date.</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Add Mission</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--Add Survey  Modal -->
+    <div class="modal fade upload-modal" id="add-survay" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="add-survayLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Survey</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="assign-survey-select">Select Survey</label>
+                        <select id="assign-survey-select" class="survey-selector">
+                            <option value="mkcm8w46o4nx3lh3z">Heelo</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-toggle="modal"
+                        data-bs-target="#new-survay">New Survey</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Add</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--New Survey  Modal -->
+    <div class="modal fade upload-modal" id="new-survay" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="new-survayLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>New Survey</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="assign-survey-select">Select Survey</label>
+                        <input type="text" id="rename-survey-name" placeholder="Enter survey name...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-primary">Create Survey</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--Delete Mission  Modal -->
+    <div class="modal fade upload-modal" id="delete" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="deleteLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Delete File</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <p class="info-p">Are you sure you want to delete this geodatabase file? This action cannot be
+                            undone.</p>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button class="btn-danger">Delete</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!--Save Annotation  Modal -->
+    <div class="modal fade upload-modal" id="save-annotation" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="save-annotationLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Save Annotation</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="quick-save-info">
+                        <div class="form-info">
+                            <span id="survey-type-label">Distance</span>
+                            <span id="survey-value-label">11330204 ft</span>
+                        </div>
+                        <div class="form-group compact">
+                            <label for="save-to-survey">Add to Survey</label>
+                            <select id="save-to-survey" class="survey-selector">
+                                <option value="">Standalone (no survey)</option>
+                                <option value="mkcm8w46o4nx3lh3z">Heelo</option>
+                                <option value="mkkvp8deybx0pdyia">hello</option>
+                            </select>
+                        </div>
+                    </div>
+                    <details id="save-details" class="save-details">
+                        <summary>More options</summary>
+                        <div class="form-group">
+                            <label for="survey-name">Name</label>
+                            <input type="text" id="survey-name" placeholder="Auto-generated if empty">
+                        </div>
+                        <div class="form-group">
+                            <label for="survey-description">Description</label>
+                            <textarea id="survey-description" rows="2" placeholder="Add notes..."
+                                spellcheck="false"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="annotation-color">Custom Color</label>
+                            <div class="color-picker-row">
+                                <input type="color" id="annotation-color" value="#4caf50">
+                                <div class="color-presets">
+                                    <button type="button" class="color-preset active" data-color="#4caf50"
+                                        style="background:#4caf50" title="Green"></button>
+                                    <button type="button" class="color-preset" data-color="#1976d2"
+                                        style="background:#1976d2" title="Blue"></button>
+                                    <button type="button" class="color-preset" data-color="#e53935"
+                                        style="background:#e53935" title="Red"></button>
+                                    <button type="button" class="color-preset" data-color="#ff9800"
+                                        style="background:#ff9800" title="Orange"></button>
+                                    <button type="button" class="color-preset" data-color="#9c27b0"
+                                        style="background:#9c27b0" title="Purple"></button>
+                                    <button type="button" class="color-preset" data-color="#00bcd4"
+                                        style="background:#00bcd4" title="Cyan"></button>
+                                </div>
+                            </div>
+                            <p class="form-hint">Leave default to use survey color</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary">Quick Save</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Save</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!--Replace BOUNDARIES File  Modal -->
+    <div class="modal fade upload-modal" id="replace-boundries" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="replace-boundriesLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Replace BOUNDARIES File</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="air-matrix-uploader">
+                        <div class="upload-dropzone-large">
+                            <svg viewBox="0 0 24 24" width="48" height="48">
+                                <path fill="none" stroke="currentColor" stroke-width="1.5"
+                                    d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"></path>
+                            </svg>
+                            <span class="dropzone-text">Drag and drop file here</span>
+                            <span class="dropzone-subtext">or click to browse</span>
+                            <input type="file" class="file-input" accept=".geojson,.json,.kml">
+                        </div>
+                        <div class="selected-file-preview hidden">
+                            <div class="selected-file-info">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor"
+                                        d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z">
+                                    </path>
+                                </svg>
+                                <div>
+                                    <div class="file-name"></div>
+                                    <div class="file-size"></div>
+                                </div>
+                            </div>
+                            <button class="btn-clear-file btn-icon-sm" title="Remove">
+                                <svg viewBox="0 0 24 24" width="16" height="16">
+                                    <path fill="currentColor"
+                                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <!--Replace RGB File  Modal -->
+    <div class="modal fade upload-modal" id="rgb-files" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="rgb-filesLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Replace RGB File</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="air-matrix-uploader">
+                        <div class="upload-dropzone-large">
+                            <svg viewBox="0 0 24 24" width="48" height="48">
+                                <path fill="none" stroke="currentColor" stroke-width="1.5"
+                                    d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"></path>
+                            </svg>
+                            <span class="dropzone-text">Drag and drop file here</span>
+                            <span class="dropzone-subtext">or click to browse</span>
+                            <input type="file" class="file-input" accept=".geojson,.json,.kml">
+                        </div>
+                        <div class="selected-file-preview hidden">
+                            <div class="selected-file-info">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor"
+                                        d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z">
+                                    </path>
+                                </svg>
+                                <div>
+                                    <div class="file-name"></div>
+                                    <div class="file-size"></div>
+                                </div>
+                            </div>
+                            <button class="btn-clear-file btn-icon-sm" title="Remove">
+                                <svg viewBox="0 0 24 24" width="16" height="16">
+                                    <path fill="currentColor"
+                                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Bulk Upload Files File  Modal -->
+    <div class="modal fade upload-modal" id="bulk-upload-modal" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="bulk-upload-modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Bulk Upload Files</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="air-matrix-uploader">
+                        <div class="upload-dropzone-large" style="height: 300px;">
+                            <svg viewBox="0 0 24 24" width="48" height="48">
+                                <path fill="none" stroke="currentColor" stroke-width="1.5"
+                                    d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"></path>
+                            </svg>
+                            <span class="dropzone-text">Drag and drop file here</span>
+                            <span class="dropzone-subtext">or click to browse</span>
+                            <input type="file" class="file-input" accept=".geojson,.json,.kml">
+                        </div>
+                        <div class="selected-file-preview hidden">
+                            <div class="selected-file-info">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor"
+                                        d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z">
+                                    </path>
+                                </svg>
+                                <div>
+                                    <div class="file-name"></div>
+                                    <div class="file-size"></div>
+                                </div>
+                            </div>
+                            <button class="btn-clear-file btn-icon-sm" title="Remove">
+                                <svg viewBox="0 0 24 24" width="16" height="16">
+                                    <path fill="currentColor"
+                                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Upload All</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- main viewer area  -->
+    <div id="map-viewer" class="map-viewer">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6755.083662756434!2d74.19491854624553!3d32.16266072811894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391f2a1c3803542f%3A0xfcf445c0d4d526c4!2sSatellite%20Town%2C%20Gujranwala%2C%20Pakistan!5e0!3m2!1sen!2s!4v1768253697715!5m2!1sen!2s"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+      <!-- Select Raster Type  Modal -->
+    <div class="modal fade upload-modal" id="select-raster-type-modal" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="select-raster-type-modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Select Raster Type</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                <p class="picker-description">Choose the type of raster to determine the processing pipeline:</p>
+                <div class="raster-type-options">
+                    <button class="raster-type-option" data-type="rgb">
+                        <div class="raster-type-icon">
+                            <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"></path></svg>
+                        </div>
+                        <div class="raster-type-info">
+                            <div class="raster-type-name">RGB Imagery</div>
+                            <div class="raster-type-desc">Visual map imagery for display</div>
+                        </div>
+                    </button>
+                    <button class="raster-type-option" data-type="dem">
+                        <div class="raster-type-icon">
+                            <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"></path></svg>
+                        </div>
+                        <div class="raster-type-info">
+                            <div class="raster-type-name">DEM (Elevation)</div>
+                            <div class="raster-type-desc">Digital elevation model for terrain</div>
+                        </div>
+                    </button>   
+                    <button class="raster-type-option" data-type="index">
+                        <div class="raster-type-icon">
+                            <svg viewBox="0 0 24 24" width="32" height="32"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 2C8 2 6 6 6 10c0 4 2 6 6 10 4-4 6-6 6-10 0-4-2-8-6-8z"></path><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 6v8M9 10h6"></path></svg>
+                        </div>
+                        <div class="raster-type-info">
+                            <div class="raster-type-name">Index</div>
+                            <div class="raster-type-desc">Vegetation/spectral index for analysis</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <!-- Select index Type  Modal -->
+    <div class="modal fade upload-modal" id="select-index-type-modal" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="select-index-type-modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Select Index Type</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                <p class="picker-description">Choose the specific index type:</p>
+                <div class="index-type-options">
+                    <button class="index-type-option" data-index="gndvi">GNDVI</button>
+                    <button class="index-type-option" data-index="ndre">NDRE</button>
+                    <button class="index-type-option" data-index="ndvi">NDVI</button>
+                    <button class="index-type-option" data-index="ndwi">NDWI</button>
+                    <button class="index-type-option" data-index="savi">SAVI</button>
+                </div>
+            </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <!--Replace RGB File  Modal -->
+    <div class="modal fade upload-modal" id="general-uploader" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="general-uploaderLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="general-uploader-title">General Uploader</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="air-matrix-uploader">
+                        <div class="upload-dropzone-large">
+                            <svg viewBox="0 0 24 24" width="48" height="48">
+                                <path fill="none" stroke="currentColor" stroke-width="1.5"
+                                    d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"></path>
+                            </svg>
+                            <span class="dropzone-text">Drag and drop file here</span>
+                            <span class="dropzone-subtext">or click to browse</span>
+                            <input type="file" class="file-input" accept=".geojson,.json,.kml">
+                        </div>
+                        <div class="selected-file-preview hidden">
+                            <div class="selected-file-info">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor"
+                                        d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z">
+                                    </path>
+                                </svg>
+                                <div>
+                                    <div class="file-name"></div>
+                                    <div class="file-size"></div>
+                                </div>
+                            </div>
+                            <button class="btn-clear-file btn-icon-sm" title="Remove">
+                                <svg viewBox="0 0 24 24" width="16" height="16">
+                                    <path fill="currentColor"
+                                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btn-close-file-manager" class="btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button id="btn-close-file-manager" class="btn-primary">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+      <!--Replace RGB File  Modal -->
+    <div class="modal fade upload-modal" id="select-analysis" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="select-analysisLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="select-analysisLabel">Select Analysis Category</h3>
+                    <button id="" class="modal-close" data-bs-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body">
+                <p class="picker-description">Choose the category for this analysis file:</p>
+                <div class="analysis-category-options">
+                    <button class="analysis-category-option" data-category="lowVegetation">
+                        <div class="analysis-category-swatch" style="background: #facc15;"></div>
+                        <span>Low Vegetation</span>
+                    </button>
+                    <button class="analysis-category-option" data-category="mediumVegetation">
+                        <div class="analysis-category-swatch" style="background: #a855f7;"></div>
+                        <span>Medium Vegetation</span>
+                    </button>
+                    <button class="analysis-category-option" data-category="highVegetation">
+                        <div class="analysis-category-swatch" style="background: #22c55e;"></div>
+                        <span>High Vegetation</span>
+                    </button>
+                    <button class="analysis-category-option" data-category="ladderFuels">
+                        <div class="analysis-category-swatch" style="background: #ef4444;"></div>
+                        <span>Ladder Fuels</span>
+                    </button>
+                    <div class="category-divider"></div>
+                    <button class="analysis-category-option custom-option" id="btn-custom-category">
+                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg>
+                        <span>Custom Category</span>
+                    </button>
+                </div>
+                <div id="custom-category-form" class="custom-category-form hidden">
+                    <div class="form-group">
+                        <label for="custom-category-name">Category Name</label>
+                        <input type="text" id="custom-category-name" placeholder="Enter category name" maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label>Color</label>
+                        <div class="color-picker-grid">
+                            <button class="color-option" data-color="#ef4444" style="background: #ef4444;" title="Red"></button>
+                            <button class="color-option" data-color="#f97316" style="background: #f97316;" title="Orange"></button>
+                            <button class="color-option" data-color="#facc15" style="background: #facc15;" title="Yellow"></button>
+                            <button class="color-option" data-color="#22c55e" style="background: #22c55e;" title="Green"></button>
+                            <button class="color-option" data-color="#06b6d4" style="background: #06b6d4;" title="Cyan"></button>
+                            <button class="color-option" data-color="#3b82f6" style="background: #3b82f6;" title="Blue"></button>
+                            <button class="color-option" data-color="#a855f7" style="background: #a855f7;" title="Purple"></button>
+                            <button class="color-option" data-color="#ec4899" style="background: #ec4899;" title="Pink"></button>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-secondary" id="btn-cancel-custom">Cancel</button>
+                        <button class="btn-primary" id="btn-confirm-custom" disabled="">Continue</button>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- main viewer area  -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <!-- Theme Toggle JS -->
+    <script src="assets/js/theme.js"></script>
+    <!-- Legend JS -->
+    <script src="assets/js/legend.js"></script>
+    <!-- Dropdown JS -->
+    <script src="assets/js/dropdown.js"></script>
+    <!-- Panel Section JS -->
+    <script src="assets/js/panel-section.js"></script>
+    <!-- Panel Toggle JS -->
+    <script src="assets/js/panel-toggle.js"></script>
+    <!-- Color Picker JS -->
+    <script src="assets/js/color-picker.js"></script>
+    <!-- Uploader JS -->
+    <script src="assets/js/uploader.js"></script>
+    <!-- Raster Modal Flow JS -->
+    <script src="assets/js/raster-modal-flow.js"></script>
+    <!-- Analysis Modal Flow JS -->
+    <script src="assets/js/analysis-modal-flow.js"></script>
+
+</body>
+
+</html>
